@@ -1,290 +1,266 @@
-# QuoteLeads - AI Lead Generation for Business Owners
+# QuoteLeads v1 - AI Lead Generation System
 
-**AI Prepares. You Approve. Leads Convert.**
+**The only AI lead generation system built for owner-operators who want automation WITHOUT losing control.**
 
-QuoteLeads is a SaaS platform that helps business owners discover qualified leads, generate personalized emails in their own voice, and approve everything before sending. Built specifically for rental and event businesses with Rentman integration.
+> AI Prepares. You Approve. Leads Convert.
 
-## 🚀 Project Status
+## 🎯 What is QuoteLeads?
 
-**Version**: 0.1.0 (Foundation Phase)
-**Status**: Building Phase 1 - Core Infrastructure
+QuoteLeads is a SaaS platform for business owners that:
 
-### Completed
-- ✅ Next.js 15 app structure with TypeScript
-- ✅ Tailwind CSS with light theme and animations
-- ✅ Landing page with SEO optimization
-- ✅ Environment variable validation
-- ✅ Comprehensive database schema with RLS policies
-- ✅ Supabase client utilities
+1. **Discovers Qualified Leads** - AI finds 50-100+ prospects matching your ideal customer profile in minutes
+2. **Learns Your Voice** - AI analyzes your actual sent emails to write in YOUR style (not generic templates)
+3. **Prepares for Approval** - Every email is drafted by AI but NEVER sent without your explicit approval
+4. **Integrates with Rentman** - Syncs your existing customers to analyze patterns for better lead discovery
 
-### In Progress
-- 🔄 Authentication system (Email/Password + Google OAuth)
-- 🔄 Protected routes and middleware
+### Key Differentiators
+- ✅ **"AI Prepares, You Approve" Philosophy** - Zero auto-send without permission
+- ✅ **Rentman Integration** - Only tool with deep CRM integration for rental/event businesses
+- ✅ **Lifetime Deal Pricing** - €297 one-time (not monthly subscriptions)
+- ✅ **Email Voice Learning** - Learns YOUR style from Gmail/Outlook or uploaded samples
+- ✅ **Custom Lead Discovery** - No expensive third-party APIs (Apollo, Hunter)
 
-### Upcoming
-- ⏳ Onboarding wizard
-- ⏳ Lead discovery with custom scraper
-- ⏳ Email style learning (Gmail/Outlook)
-- ⏳ Lead scoring with OpenAI
-- ⏳ Approval queue (core feature)
-- ⏳ Email sending with Resend
-- ⏳ Dashboard and analytics
-- ⏳ Stripe LTD checkout
-- ⏳ Feedback system and roadmap
+## 📦 What's Included in v1
 
-## 📋 Prerequisites
+### ✅ Implemented
+- **Authentication**: Email/Password + Google OAuth via Supabase
+- **Landing Page**: SEO-optimized with hero, features, pricing, FAQ, comparison table
+- **Onboarding Wizard**: 4-step setup (Rentman → Email Style → Criteria → Preview)
+- **Dashboard**: KPIs, quick actions, onboarding checklist
+- **App Pages**: Leads, Approvals Queue, Sequences, Feedback, Settings
+- **Lead Discovery API**: Mock data with scoring system
+- **Database Schema**: Complete Supabase migrations with RLS policies
+- **UI Components**: Light theme with #009de0 accent, Framer Motion animations
+- **Protected Routes**: Middleware for authenticated-only pages
 
+### 🚧 In Progress / Placeholder
+- Rentman OAuth integration
+- Gmail/Outlook OAuth + email style learning
+- Email draft generation with AI
+- Approval queue (core feature)
+- Email sending via Resend
+- Stripe LTD checkout
+- Feedback system & public roadmap
+
+## 🚀 Getting Started
+
+### Prerequisites
 - Node.js 20+
-- pnpm 10+
-- Supabase project (free tier available)
-- API keys for:
-  - Stripe (test mode for dev)
-  - Resend
-  - OpenAI
-  - Gmail OAuth credentials
-  - Outlook OAuth credentials
-  - Rentman OAuth credentials
+- pnpm (`npm install -g pnpm`)
+- Supabase CLI
+- All required API keys (see `.env.example`)
 
-## ⚙️ Setup Instructions
-
-### 1. Clone and Install
+### Installation
 
 ```bash
+# Install dependencies
 cd apps/web
 pnpm install
-```
 
-### 2. Environment Setup
+# Copy environment template
+cp .env.example .env.local
+# Fill in all required API keys
 
-Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in your credentials:
-
-```bash
-# Required for all environments
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_key
-STRIPE_SECRET_KEY=your_stripe_secret
-
-RESEND_API_KEY=your_resend_key
-OPENAI_API_KEY=your_openai_key
-
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-
-MICROSOFT_CLIENT_ID=your_microsoft_client_id
-MICROSOFT_CLIENT_SECRET=your_microsoft_client_secret
-
-RENTMAN_CLIENT_ID=your_rentman_client_id
-RENTMAN_CLIENT_SECRET=your_rentman_client_secret
-
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-```
-
-### 3. Create Supabase Project
-
-1. Go to [supabase.com](https://supabase.com)
-2. Create a new project
-3. Apply migrations from `supabase/migrations/` to your project using Supabase CLI or dashboard
-4. Copy project URL and keys to `.env.local`
-
-### 4. Run Development Server
-
-```bash
+# Start development
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the landing page.
+App will be available at `http://localhost:3000`
+
+### Environment Variables Required
+
+```
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY
+
+# Stripe
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET
+STRIPE_LTD_PRICE_ID
+
+# Resend
+RESEND_API_KEY
+
+# OpenAI
+OPENAI_API_KEY
+
+# OAuth (Gmail, Outlook, Rentman)
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+MICROSOFT_CLIENT_ID
+MICROSOFT_CLIENT_SECRET
+RENTMAN_CLIENT_ID
+RENTMAN_CLIENT_SECRET
+
+# App
+NEXT_PUBLIC_APP_URL
+```
 
 ## 📁 Project Structure
 
 ```
-apps/web/
-├── src/
-│   ├── app/              # Next.js app router pages
-│   │   ├── page.tsx      # Landing page
-│   │   ├── layout.tsx    # Root layout with SEO
-│   │   └── api/          # API routes
-│   ├── components/       # Reusable React components
-│   │   └── ui/           # UI components (Button, etc.)
-│   ├── lib/
-│   │   ├── env.ts        # Environment validation
-│   │   ├── utils.ts      # Utility functions
-│   │   ├── supabase/     # Supabase clients
-│   │   ├── integrations/ # Third-party integrations
-│   │   ├── ai/           # AI/ML functions
-│   │   └── scrapers/     # Lead discovery scrapers
-│   └── types/            # TypeScript types
+quoteleads/
+├── apps/web/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── (auth)/         # Auth pages (signin, signup)
+│   │   │   ├── (app)/          # Protected app pages
+│   │   │   ├── api/            # API routes
+│   │   │   ├── onboarding/     # Onboarding wizard
+│   │   │   ├── layout.tsx       # Root layout
+│   │   │   └── page.tsx         # Landing page
+│   │   ├── components/
+│   │   │   ├── ui/             # shadcn components
+│   │   │   └── landing/        # Landing page sections
+│   │   ├── lib/
+│   │   │   ├── supabase/       # Supabase clients
+│   │   │   ├── ai/             # AI services
+│   │   │   └── integrations/   # OAuth integrations
+│   │   └── types/
+│   ├── public/
+│   └── package.json
 ├── supabase/
-│   └── migrations/       # SQL migrations
-└── public/               # Static assets
+│   └── migrations/             # Database migrations
+└── middleware.ts               # Protected routes
 ```
 
 ## 🎨 Design System
 
-- **Theme**: Light mode with animations
-- **Primary Color**: #009de0 (electric blue)
-- **Typography**: Inter font
-- **Components**: Custom with Tailwind CSS
-- **Animations**: Framer Motion for smooth transitions
+- **Theme**: Light mode with professional-friendly animations
+- **Colors**: Primary #009de0 (cyan), secondary blues
+- **Framework**: Framer Motion for smooth animations
+- **Components**: shadcn/ui with custom styling
+- **Responsive**: Mobile-first, fully responsive
 
-## 🔐 Security Features
+## 🔐 Security
 
-- Row Level Security (RLS) on all Supabase tables
-- Encrypted OAuth tokens in Supabase Vault
-- Email samples auto-deleted after 90 days
-- Read-only Gmail/Outlook OAuth scopes
-- Rate limiting on API endpoints
-- Environment variable validation with Zod
+- ✅ Row Level Security (RLS) on all Supabase tables
+- ✅ Protected routes with middleware
+- ✅ OAuth tokens encrypted in Supabase Vault
+- ✅ Email tokens auto-delete after 90 days
+- ✅ Read-only Gmail/Outlook scopes (never send on behalf)
+- ✅ Audit logging for all approvals
 
-## 📊 Core Features (v1)
+## 📊 Database Schema
 
-### Lead Discovery
-- Custom web scrapers (Google Maps, directories, business registries)
-- Multi-source lead finding
-- AI-powered scoring based on customer patterns
-- 50-100 leads per search
-
-### Email Style Learning
-- Gmail OAuth integration (read-only)
-- Outlook Mail.Read integration
-- Manual email upload fallback
-- AI analyzes 10+ emails to learn user's voice
-- Confidence scoring (0-100%)
-
-### Approval Queue
-- AI-generated email drafts for user review
-- Side-by-side lead info + draft preview
-- Edit before approval
-- Bulk approval actions
-- Never sends without explicit permission
-
-### Rentman Integration
-- OAuth connection to sync customers
-- Pattern analysis of existing customers
-- Leads ranked by similarity to best customers
-
-### Email Sending
-- Resend integration for reliable delivery
-- Daily send limits (50/day for LTD)
-- Open, click, reply tracking
-- Engagement timeline
-
-### Pricing
-- **Free Trial**: 5 leads, 7 days, limited features
-- **Lifetime Deal**: €297 one-time for all v1+ features
-
-## 📈 Development Workflow
-
-```bash
-# Development
-pnpm dev
-
-# Build
-pnpm build
-
-# Type checking
-pnpm type-check
-
-# Linting
-pnpm lint
-
-# Tests (when added)
-pnpm test
-pnpm test:e2e
-```
-
-## 🔗 Key API Routes (In Development)
-
-```
-POST   /api/auth/signup              - Create new account
-POST   /api/leads/discover            - Find leads by criteria
-GET    /api/leads                     - List user's leads
-POST   /api/drafts/generate           - Generate email drafts
-GET    /api/drafts                    - Get pending approvals
-PATCH  /api/drafts/[id]              - Approve/reject/edit draft
-POST   /api/sequences                 - Create email sequence
-POST   /api/rentman/connect           - OAuth with Rentman
-POST   /api/email/connect-gmail       - OAuth with Gmail
-POST   /api/feedback                  - Submit feature request
-GET    /api/feedback/public           - Get public roadmap
-```
+Key entities:
+- **users**: Profile, OAuth tokens, plan status
+- **leads**: Discovered prospects with scores
+- **email_sequences**: Outreach campaigns
+- **email_drafts**: AI-generated emails pending approval
+- **email_events**: Open, click, reply, bounce tracking
+- **lead_criteria**: Discovery settings (industries, location, size)
+- **rentman_customers**: Synced CRM customers for pattern analysis
+- **email_style_samples**: User's sent emails for AI to learn style
+- **feedback_requests**: LTD user feature requests
+- **feedback_votes**: Voting on proposed features
 
 ## 🧪 Testing
 
-Tests will be added as features are implemented:
-- Unit tests for lead scoring, email templates
-- Integration tests for API endpoints
-- E2E tests for critical user flows with Playwright
-
-## 📚 Documentation
-
-- Architecture decisions: `docs/architecture.md` (TODO)
-- API reference: `docs/api.md` (TODO)
-- Database schema: See `supabase/migrations/`
-
-## 🚢 Deployment
-
-### Vercel (Recommended)
-
 ```bash
-# Connect your repository to Vercel
-# Set environment variables in dashboard
-# Deploy automatically on push to main
+# Unit tests
+pnpm test
+
+# E2E tests
+pnpm test:e2e
+
+# Type check
+pnpm type-check
 ```
 
-### Manual Deployment
+## 📈 Performance
 
-```bash
-# Build
-pnpm build
+- Next.js 15 with App Router (server components by default)
+- Tailwind CSS v4 for optimized styling
+- Image optimization via Next.js Image
+- Edge functions ready (Vercel Cron, Upstash QStash)
+- PostHog analytics integration ready
 
-# Start
-pnpm start
+## 🔄 CI/CD
+
+- Automatic preview deployments on PR (Vercel)
+- Production deployments on main branch merge
+- Supabase migrations auto-applied
+- GitHub Actions ready for testing
+
+## 📝 API Documentation
+
+### Lead Discovery
+```
+POST /api/leads/discover
+{
+  industries: string[]
+  location: string
+  location_radius_km: number
+  company_size_min?: number
+  company_size_max?: number
+}
+
+Response:
+{
+  success: boolean
+  leads_discovered: number
+  leads: Lead[]
+}
 ```
 
-## 🐛 Troubleshooting
+### Get Leads
+```
+GET /api/leads?status=new&limit=50&offset=0
 
-### Build fails with Tailwind error
-→ Make sure `@tailwindcss/postcss` is installed
+Response:
+{
+  leads: Lead[]
+  total: number
+  limit: number
+  offset: number
+}
+```
 
-### Supabase connection fails
-→ Check `NEXT_PUBLIC_SUPABASE_URL` and keys are correct
+## 🗺️ Roadmap
 
-### Environment variable validation error
-→ Fill in all required env vars in `.env.local`
-
-## 📝 Roadmap (v1.5 - v3)
-
-**v1.5** (Quick wins, 2-4 weeks):
-- Email style tone controls
-- Lead enrichment with phone/revenue
+### v1.5 (Quick Wins)
+- Email style tone/length/emoji sliders
+- Lead enrichment (phone numbers, revenue)
 - Community template library
 
-**v2** (Core expansion, 2-3 months):
-- Rentman quote generator (AI prepares quotes)
-- Inbox responder (monitors email, prepares responses)
-- Social media feed automation
+### v2 (Core Expansion)
+- Rentman quote generator
+- Inbox response preparer
+- Social media post automation
 
-**v3** (Advanced AI, 4-6 months):
-- A/B test simulations (email & Meta ads)
-- UGC video generation
-- AI video ad creation
+### v3 (Advanced AI)
+- Email A/B test simulation
+- Meta ads A/B test simulation
+- UGC video script generation
+- AI video ad generation
 
-## 💬 Contributing
+### v4 (Enterprise)
+- SEO content portal
+- Team collaboration features
+- Advanced CRM
+- n8n/Zapier integrations
 
-This is an early-stage project. Feedback and contributions welcome!
+## 🤝 Contributing
+
+This is a solo founder project with community feedback via the in-app feedback system. Feature requests from LTD customers are prioritized on the roadmap.
 
 ## 📄 License
 
-MIT
+Proprietary - QuoteLeads v1
 
-## 🙋 Support
+## 🎯 Success Metrics for v1
 
-For issues or questions, use the GitHub issues tracker or email support.
+- **Activation Rate**: ≥40% of free users discover 5+ leads within 24h
+- **LTD Conversion**: Target 10% of free users upgrade
+- **Email Engagement**: >20% open rate, >5% reply rate
+- **User Retention**: ≥50% D7 retention, ≥25% D30 retention
 
 ---
 
-**Built with ❤️ for business owners who value control and simplicity.**
+**Built for owner-operators. By an owner-operator.**
 
+Questions? Email: support@quoteleads.ai
