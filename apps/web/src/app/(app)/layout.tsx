@@ -15,6 +15,8 @@ import {
   X,
   Lightbulb,
   Map,
+  MessageCircle,
+  Compass,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -42,8 +44,13 @@ const menuItems = [
   },
   {
     href: "/app/feedback",
-    icon: Lightbulb,
+    icon: MessageCircle,
     label: "Feedback",
+  },
+  {
+    href: "/roadmap",
+    icon: Compass,
+    label: "Roadmap",
   },
 ];
 
