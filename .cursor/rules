@@ -1,0 +1,5 @@
+- Reference `.agent/AGENTS.md` before major edits.
+- Default to ExecPlans for work exceeding 30 minutes.
+- Prefer `npm run dev --workspace apps/web` for local development.
+- Keep TypeScript strict.
+
