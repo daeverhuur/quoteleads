@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
@@ -56,29 +56,42 @@ const menuItems = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const supabase = createClient();
+  const pathname = usePathname();
+  const supabase = useMemo(() => createClient(), []);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const getUser = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      setUser(user);
-      setLoading(false);
+      try {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) {
+          const redirectTarget = pathname && pathname !== "/" ? pathname : "/app";
+          router.replace(`/signin?redirectTo=${encodeURIComponent(redirectTarget)}`);
+          return;
+        }
+
+        setUser(user);
+      } catch (error) {
+        console.error("Failed to load auth session", error);
+        router.replace("/signin");
+      } finally {
+        setLoading(false);
+      }
     };
 
     getUser();
-  }, [supabase.auth]);
+  }, [supabase, router, pathname]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     router.push("/signin");
   };
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin">

@@ -37,20 +37,20 @@ RESEND_API_KEY=[api-key]
 OPENAI_API_KEY=[api-key]
 ```
 
-#### OAuth (Rentman, Google, Microsoft)
+#### OAuth (Google, Microsoft)
 ```
 GOOGLE_CLIENT_ID=[client-id]
 GOOGLE_CLIENT_SECRET=[client-secret]
 MICROSOFT_CLIENT_ID=[client-id]
 MICROSOFT_CLIENT_SECRET=[client-secret]
-RENTMAN_CLIENT_ID=[client-id]
-RENTMAN_CLIENT_SECRET=[client-secret]
 ```
 
 #### Application
 ```
 NEXT_PUBLIC_APP_URL=https://quoteleads.vercel.app
 ```
+
+> ℹ️ Rentman integration now uses user-provided API keys entered in the onboarding flow—no deployment environment variables required.
 
 ### 2. Vercel Dashboard Setup
 
@@ -89,7 +89,6 @@ NEXT_PUBLIC_APP_URL=https://quoteleads.vercel.app
 #### OAuth Callback URLs
 1. **Google**: `https://quoteleads.vercel.app/api/auth/callback/google`
 2. **Microsoft**: `https://quoteleads.vercel.app/api/auth/callback/microsoft`
-3. **Rentman**: `https://quoteleads.vercel.app/api/auth/callback/rentman`
 
 ### 4. Database Setup
 

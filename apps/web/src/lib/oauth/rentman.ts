@@ -1,5 +1,17 @@
 import { env } from "@/lib/env";
 
+const DEFAULT_RENTMAN_API_URL = "https://api.rentman.eu/v1";
+const RENTMAN_API_BASE_URL = (env.RENTMAN_API_URL ?? DEFAULT_RENTMAN_API_URL).replace(
+  /\/$/,
+  ""
+);
+
+function buildRentmanUrl(path: string, params?: URLSearchParams): string {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = `${RENTMAN_API_BASE_URL}${normalizedPath}`;
+  return params ? `${url}?${params.toString()}` : url;
+}
+
 export interface RentmanCustomer {
   id: string;
   name: string;
@@ -108,15 +120,12 @@ export async function fetchRentmanCustomers(
     limit: limit.toString(),
   });
 
-  const response = await fetch(
-    `https://api.rentman.io/v1/resources/customers?${params.toString()}`,
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-    }
-  );
+  const response = await fetch(buildRentmanUrl("/resources/customers", params), {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+  });
 
   if (!response.ok) {
     if (response.status === 401) {
@@ -141,7 +150,7 @@ export async function validateRentmanConnection(
 ): Promise<boolean> {
   try {
     const response = await fetch(
-      "https://api.rentman.io/v1/resources/customers?limit=1",
+      buildRentmanUrl("/resources/customers", new URLSearchParams({ limit: "1" })),
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,

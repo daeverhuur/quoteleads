@@ -1,4 +1,4 @@
-import { createServerClient, serializeCookieHeader, parseCookieHeader } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { env } from "../env";
 
@@ -10,17 +10,25 @@ export async function createClient() {
     env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
       cookies: {
-        getAll() {
-          return parseCookieHeader(cookieStore.getSetCookie().join("; "));
+        get(name: string) {
+          return cookieStore.get(name)?.value;
         },
-        setAll(cookiesToSet) {
+        set(
+          name: string,
+          value: string,
+          options?: Parameters<typeof cookieStore.set>[2]
+        ) {
           try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
+            cookieStore.set(name, value, options);
           } catch {
-            // The `setAll` method was called from a Server Component.
-            // This can be ignored if you have middleware handling cookie updates.
+            // Ignore in Server Components where setting cookies isn't allowed.
+          }
+        },
+        remove(name: string) {
+          try {
+            cookieStore.delete(name);
+          } catch {
+            // Ignore in Server Components.
           }
         },
       },

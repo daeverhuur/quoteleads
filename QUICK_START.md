@@ -43,15 +43,12 @@ OPENAI_API_KEY=sk-proj-...
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
 
-# RENTMAN (Required - Get from Rentman)
-RENTMAN_CLIENT_ID=...
-RENTMAN_CLIENT_SECRET=...
-
 # APP
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-👉 **See `ENV_SETUP_GUIDE.md` for detailed instructions**
+👉 **See `ENV_SETUP_GUIDE.md` for detailed instructions**  
+ℹ️ Rentman API key is entered by each user directly inside the onboarding wizard—no env var needed.
 
 ---
 
@@ -117,7 +114,7 @@ Open: **http://localhost:3000**
 
 **IMPORTANT (For Features):**
 5. Google OAuth credentials
-6. Rentman OAuth credentials
+6. Rentman API key (entered by each user inside the app)
 
 **OPTIONAL (Future):**
 - Microsoft OAuth

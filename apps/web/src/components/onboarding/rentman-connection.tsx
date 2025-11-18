@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { getRentmanAuthorizationUrl } from "@/lib/oauth/rentman";
 import { CheckCircle2, AlertCircle, Loader2, ExternalLink } from "lucide-react";
 import Image from "next/image";
 
@@ -29,10 +28,10 @@ export function RentmanConnection({
       const state = Math.random().toString(36).substring(7);
       sessionStorage.setItem("rentman_oauth_state", state);
 
-      const callbackUrl = `${window.location.origin}/api/auth/callback/rentman`;
-      const authUrl = getRentmanAuthorizationUrl(callbackUrl, state);
-
-      window.location.href = authUrl;
+      const authorizeUrl = `/api/oauth/rentman/authorize?state=${encodeURIComponent(
+        state
+      )}`;
+      window.location.href = authorizeUrl;
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to start OAuth flow"
