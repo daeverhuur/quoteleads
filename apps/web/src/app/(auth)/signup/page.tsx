@@ -187,13 +187,10 @@ export default function SignUpPage() {
                   </Button>
                 </form>
 
-                <div className="relative">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-border"></div>
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="px-2 bg-background text-muted-foreground">Or sign up with</span>
-                  </div>
+                <div className="relative flex items-center gap-4 my-6">
+                  <div className="flex-1 border-t border-border"></div>
+                  <span className="text-xs uppercase text-muted-foreground font-medium tracking-wide">Or sign up with</span>
+                  <div className="flex-1 border-t border-border"></div>
                 </div>
 
                 <Button

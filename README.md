@@ -33,21 +33,26 @@ QuoteLeads is a SaaS platform for business owners that:
 - **UI Components**: Light theme with #009de0 accent, Framer Motion animations
 - **Protected Routes**: Middleware for authenticated-only pages
 
-### 🚧 In Progress / Placeholder
-- Rentman OAuth integration
-- Gmail/Outlook OAuth + email style learning
-- Email draft generation with AI
-- Approval queue (core feature)
-- Email sending via Resend
-- Stripe LTD checkout
-- Feedback system & public roadmap
+### ✅ All Features Complete!
+- Rentman OAuth integration ✅
+- Gmail/Outlook OAuth + email style learning ✅
+- Email draft generation with AI ✅
+- Approval queue (core feature) ✅
+- Email sending via Resend ✅
+- Stripe LTD checkout ✅
+- Feedback system & public roadmap ✅
+- Settings page with integrations ✅
+- Engagement tracking & timeline ✅
+- Plan limits enforcement ✅
 
 ## 🚀 Getting Started
 
+👉 **Start here**: [GETTING_STARTED.md](./GETTING_STARTED.md)
+
 ### Prerequisites
 - Node.js 20+
-- pnpm (`npm install -g pnpm`)
-- Supabase CLI
+- npm or pnpm
+- API credentials from Supabase, Stripe, Resend, OpenAI, Google OAuth, Rentman
 - All required API keys (see `.env.example`)
 
 ### Installation
@@ -87,17 +92,17 @@ RESEND_API_KEY
 # OpenAI
 OPENAI_API_KEY
 
-# OAuth (Gmail, Outlook, Rentman)
+# OAuth (Gmail, Outlook)
 GOOGLE_CLIENT_ID
 GOOGLE_CLIENT_SECRET
 MICROSOFT_CLIENT_ID
 MICROSOFT_CLIENT_SECRET
-RENTMAN_CLIENT_ID
-RENTMAN_CLIENT_SECRET
 
 # App
 NEXT_PUBLIC_APP_URL
 ```
+
+> ℹ️ Rentman integration no longer requires environment variables. Each user pastes their Rentman API key directly inside the onboarding flow (see `RENTMAN_API_KEY_SETUP.md`).
 
 ## 📁 Project Structure
 

@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Allow: /roadmap
+Allow: /api/health
+Disallow: /api/
+Disallow: /app/
+Disallow: /admin/
+Disallow: /auth/
+
+Sitemap: https://quoteleads.ai/sitemap.xml
+
+# Delay for aggressive crawlers
+User-agent: MJ12bot
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+

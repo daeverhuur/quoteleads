@@ -10,8 +10,16 @@
     "lint": "next lint",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "test": "vitest",
+    "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
-    "type-check": "tsc --noEmit"
+    "test:e2e:ui": "playwright test --ui",
+    "type-check": "tsc --noEmit",
+    "verify-setup": "ts-node ../../scripts/verify-setup.ts",
+    "seed-demo": "ts-node ../../scripts/seed-demo-data.ts",
+    "generate-types": "supabase gen types typescript --project-id=your-project-id > src/types/database.ts",
+    "db:migrate": "supabase migration new",
+    "db:reset": "supabase db reset",
+    "health-check": "curl https://yourdomain.com/api/health"
   },
   "keywords": [],
   "author": "",

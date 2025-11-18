@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { discoverLeads } from "@/lib/ai/lead-discovery";
-import { OpenAI } from "openai";
+import { searchLeads } from "@/lib/integrations/lead-enrichment";
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,7 +14,14 @@ export async function POST(request: NextRequest) {
 
     // Parse request body
     const body = await request.json();
-    const { industries, location, location_radius_km = 100, company_size_min, company_size_max } = body;
+    const { industry, location, company_size } = body;
+
+    if (!industry || !location) {
+      return NextResponse.json(
+        { error: "Industry and location are required" },
+        { status: 400 }
+      );
+    }
 
     // Validate plan (free plan limited to 5 leads total)
     const { data: userData } = await supabase
@@ -24,43 +30,66 @@ export async function POST(request: NextRequest) {
       .eq("id", user.id)
       .single();
 
-    if (userData?.plan === "free") {
-      // Check if they've already discovered leads
-      const { count } = await supabase
-        .from("leads")
-        .select("*", { count: "exact" })
-        .eq("user_id", user.id);
+    const maxLeads = userData?.plan === "ltd" ? 500 : 100;
 
-      if ((count || 0) >= 5) {
-        return NextResponse.json(
-          { error: "Free plan limited to 5 leads. Upgrade to LTD for unlimited." },
-          { status: 402 }
-        );
-      }
+    // Check current lead count
+    const { count: currentCount } = await supabase
+      .from("leads")
+      .select("*", { count: "exact" })
+      .eq("user_id", user.id);
+
+    if ((currentCount || 0) >= maxLeads) {
+      return NextResponse.json(
+        { 
+          error: `Lead limit reached for your plan (${maxLeads} leads)` 
+        },
+        { status: 402 }
+      );
     }
 
-    // Discover leads
-    const leads = await discoverLeads({
-      industries,
+    // Search for leads using enrichment API
+    const foundLeads = await searchLeads({
+      industry,
       location,
-      location_radius_km,
-      company_size_min,
-      company_size_max,
+      company_size,
+      limit: Math.min(20, maxLeads - (currentCount || 0)),
     });
 
+    // Deduplicate with existing leads
+    const existingEmails = await supabase
+      .from("leads")
+      .select("email")
+      .eq("user_id", user.id);
+
+    const existingEmailSet = new Set(
+      existingEmails.data?.map(l => l.email.toLowerCase()) || []
+    );
+
+    const newLeads = foundLeads.filter(
+      lead => !existingEmailSet.has(lead.email.toLowerCase())
+    );
+
+    if (newLeads.length === 0) {
+      return NextResponse.json({
+        success: true,
+        leads_discovered: 0,
+        message: "No new leads found (all similar leads already in database)",
+      });
+    }
+
     // Save leads to database
-    const leadsToInsert = leads.map((lead) => ({
+    const leadsToInsert = newLeads.map((lead) => ({
       user_id: user.id,
       company_name: lead.company_name,
-      contact_name: lead.contact_name,
+      contact_name: `${lead.first_name} ${lead.last_name}`.trim(),
       email: lead.email,
       phone: lead.phone,
       industry: lead.industry,
       location: lead.location,
       company_size: lead.company_size,
-      score: Math.round(lead.score),
+      score: 70, // Default score for enriched leads
       status: "new",
-      source: "discovery",
+      source: "enrichment",
     }));
 
     const { data: insertedLeads, error: insertError } = await supabase

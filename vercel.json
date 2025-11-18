@@ -1,0 +1,13 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/discover-leads",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/cleanup-samples",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}
+

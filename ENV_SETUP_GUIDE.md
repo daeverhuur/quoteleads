@@ -46,6 +46,10 @@ OPENAI_API_KEY=sk-proj-1234567890abcdefghijklmnopqrstuvwxyz
 GOOGLE_CLIENT_ID=1234567890-abcdefghijklmnopqrstuvwxyzabcdefgh.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=GOCSPX-1234567890abcdefghijklmnopqrstu
 
+# Don't forget to toggle Google on inside Supabase (Authentication → Providers → Google),
+# paste these credentials, add the same redirect URLs (e.g. http://localhost:3000/api/auth/callback),
+# and click Save. Otherwise Supabase will respond with "Unsupported provider: provider is not enabled".
+
 # ============================================================================
 # MICROSOFT OAUTH - Sign in with Microsoft (Future)
 # ============================================================================
@@ -54,16 +58,6 @@ GOOGLE_CLIENT_SECRET=GOCSPX-1234567890abcdefghijklmnopqrstu
 MICROSOFT_CLIENT_ID=12345678-1234-1234-1234-123456789012
 MICROSOFT_CLIENT_SECRET=your_microsoft_client_secret_here
 
-# ============================================================================
-# RENTMAN OAUTH - Event Rental Software Integration
-# ============================================================================
-# Get these from: Rentman developer portal
-
-RENTMAN_CLIENT_ID=your_rentman_client_id_here
-RENTMAN_CLIENT_SECRET=your_rentman_client_secret_here
-RENTMAN_API_URL=https://api.rentman.io
-
-# ============================================================================
 # APPLICATION
 # ============================================================================
 
@@ -138,25 +132,30 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 3. Search for **"Google+ API"** and enable it
 4. Go to **Credentials → Create Credentials → OAuth 2.0 Client ID**
 5. Select **Web application**
-6. Add **Authorized redirect URIs**:
+6. Add **Authorized redirect URIs** (you can add more than one if you also have a staging/prod URL):
    ```
-   http://localhost:3000/api/auth/callback/google
+   http://localhost:3000/api/auth/callback
    ```
 7. Copy **Client ID** → `GOOGLE_CLIENT_ID`
 8. Copy **Client Secret** → `GOOGLE_CLIENT_SECRET`
+9. Head to your Supabase dashboard → **Authentication → Providers → Google**
+10. Toggle **Enable** on, and paste the same Client ID/Secret
+11. Add the same redirect URL(s) there (`http://localhost:3000/api/auth/callback` locally, plus any deployed domains)
+12. Click **Save**. Skip this step and Supabase will reject Google sign-ins with `Unsupported provider: provider is not enabled`.
 
 ---
 
-### 6️⃣ **RENTMAN OAUTH Setup** (Integration)
+### 6️⃣ **RENTMAN Integration (API Key)**
 
-1. Contact Rentman developer support
-2. Register your application
-3. Get **Client ID** → `RENTMAN_CLIENT_ID`
-4. Get **Client Secret** → `RENTMAN_CLIENT_SECRET`
-5. Register redirect URI:
-   ```
-   http://localhost:3000/api/auth/callback/rentman
-   ```
+No environment variables needed! Users now paste their Rentman API key directly inside the onboarding flow.
+
+To connect Rentman:
+1. Log into your Rentman account
+2. Go to **Settings → API Keys**
+3. Create (or copy) an API key
+4. Paste it in the onboarding screen (Step 1) and click **Connect Rentman**
+
+See `RENTMAN_API_KEY_SETUP.md` for full instructions.
 
 ---
 
